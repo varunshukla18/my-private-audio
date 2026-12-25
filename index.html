@@ -1,26 +1,224 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><title>Private Audio</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b13">
+<title>PRIVATE AUDIO — Varun's Library</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101522;color:#f3f4f6;font:16px system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}.wrap{width:min(100%,520px)}.card{background:#1b2434;border:1px solid #303b50;border-radius:20px;padding:26px;box-shadow:0 18px 60px #0005}h1{font-size:25px;margin:0 0 8px}.muted{color:#aab5c7;font-size:14px;line-height:1.5}input,button{font:inherit;border-radius:11px;padding:13px;width:100%}input{background:#111827;border:1px solid #46536a;color:white;margin:16px 0 10px}button{border:0;background:#e5e7eb;color:#111827;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.error{color:#ffaaaa;min-height:22px;font-size:14px}.track{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #354056}.track:last-of-type{border:0}.track button{width:auto;padding:9px 14px;min-width:78px}.track-name{font-weight:650}.player{margin-top:20px;padding-top:18px;border-top:1px solid #354056}.player audio{width:100%;margin-top:12px}.hidden{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.top button{width:auto;padding:9px 13px;background:#303b50;color:#fff}.empty{padding:20px 0;color:#aab5c7}
-</style></head><body><main class="wrap"><section id="login" class="card"><h1>Private Audio</h1><p class="muted">Enter your access code to open the audio library.</p><form id="loginForm"><input id="code" type="password" autocomplete="current-password" placeholder="Access code" required><button type="VARUNSHUKLAVK1818";">Unlock</button></form><div id="loginError" class="error" role="status"></div></section>
-<section id="library" class="card hidden"><div class="top"><div><h1>Audio Library</h1><div class="muted">Choose a track to listen.</div></div><button id="logout">Lock</button></div><div id="tracks"></div><div class="player"><div class="muted" id="nowPlaying">Select a track</div><audio id="audio" controls preload="none"></audio></div></section></main>
+:root{color-scheme:dark;--bg:#090b13;--panel:#111625;--panel2:#171e30;--line:#29334b;--text:#f4f6ff;--muted:#9ba7c2;--accent:#9c8cff;--accent2:#67e4cf;--danger:#ff8295}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#24204b 0,transparent 38%),radial-gradient(ellipse at 100% 100%,#123a3b 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{width:min(1100px,calc(100% - 32px));margin:42px auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.brandmark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#090b13;font-size:22px;font-weight:900}.brand small{display:block;color:var(--muted);letter-spacing:.16em;font-size:10px;font-weight:800}.brand strong{font-size:15px;letter-spacing:.12em}
+.panel{background:linear-gradient(145deg,#151b2cF2,#0f1421F2);border:1px solid var(--line);border-radius:24px;box-shadow:0 25px 80px #0007}
+.login{max-width:470px;margin:8vh auto 0;padding:38px}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.login h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:12px 0}.sub{color:var(--muted);margin:0 0 26px}
+.field{width:100%;padding:15px 16px;background:#090e19;border:1px solid #35405a;border-radius:13px;color:var(--text);outline:none}.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9c8cff22}
+.primary{width:100%;border:0;border-radius:13px;padding:14px 18px;margin-top:12px;background:linear-gradient(100deg,var(--accent),#77dccc);color:#0a0d16;font-weight:900}.primary:hover{filter:brightness(1.08)}.error{min-height:23px;color:var(--danger);margin:10px 0 0;font-size:13px}
+.privacy{font-size:12px;color:var(--muted);margin-top:22px}
+.app{padding:28px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.top h1{margin:4px 0;font-size:clamp(27px,5vw,40px)}.top p{margin:0;color:var(--muted)}.ghost{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:10px 15px;border-radius:12px}.ghost:hover{background:#ffffff14}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 18px}.toolbar .field{flex:1;min-width:180px}.upload{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:12px;background:var(--accent);color:#0b0d16;font-weight:850;cursor:pointer}.upload input{display:none}
+.drop{border:1px dashed #56617c;background:#ffffff05;border-radius:16px;padding:20px;text-align:center;color:var(--muted);margin-bottom:20px}.drop.over{border-color:var(--accent2);background:#67e4cf12}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:18px}.section{background:#0a0f1b99;border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.section h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;color:#cbd3e8}
+.songlist{list-style:none;padding:0;margin:0;display:grid;gap:8px}.song{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid transparent;border-radius:12px;background:#ffffff06;cursor:pointer}.song:hover{background:#ffffff0d}.song.active{border-color:#9c8cff88;background:#9c8cff18}.song .disc{width:38px;height:38px;flex:none;display:grid;place-items:center;background:#222b41;border-radius:11px}.song .meta{min-width:0;flex:1}.song .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.song .size{font-size:11px;color:var(--muted)}.remove{border:0;background:transparent;color:var(--muted);padding:8px}.remove:hover{color:var(--danger)}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.now{display:flex;flex-direction:column;gap:12px}.cover{aspect-ratio:1/1;max-width:230px;width:100%;margin:0 auto;display:grid;place-items:center;border-radius:22px;background:radial-gradient(circle at 30% 25%,#514a87,#1a2940 55%,#0b111e);font-size:74px;box-shadow:inset 0 0 35px #ffffff12}.tracktitle{text-align:center;font-size:18px;font-weight:800;overflow-wrap:anywhere}.trackhint{text-align:center;color:var(--muted);font-size:12px}
+audio{width:100%;margin-top:8px;accent-color:var(--accent)}
+.footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){.shell{margin:18px auto}.app{padding:18px}.layout{grid-template-columns:1fr}.login{padding:27px}.cover{max-width:180px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="brand"><div class="brandmark">♫</div><div><strong>PRIVATE AUDIO</strong><small>PERSONAL LISTENING SPACE</small></div></div>
+
+  <section class="panel login" id="loginView">
+    <div class="eyebrow">WELCOME BACK</div>
+    <h1>Your music.<br> your space.</h1>
+    <p class="sub">Enter your access code to unlock your personal audio library.</p>
+    <form id="loginForm">
+      <input class="field" id="passcode" type="password" placeholder="Enter access code" autocomplete="current-password" required>
+      <button class="primary" type="submit">UNLOCK LIBRARY&nbsp; →</button>
+    </form>
+    <p class="error" id="loginError" role="alert" aria-live="polite"></p>
+    <p class="privacy">Personal demo lock. This code is stored in the page's JavaScript, so it does not provide real security for private files.</p>
+  </section>
+
+  <section class="panel app hidden" id="appView">
+    <header class="top">
+      <div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Audio Library</h1><p id="countText">No tracks loaded yet</p></div>
+      <button class="ghost" id="lockBtn" type="button">↗ Lock library</button>
+    </header>
+
+    <div class="toolbar">
+      <input class="field" id="search" type="search" placeholder="Search your tracks…" aria-label="Search tracks">
+      <label class="upload">＋ Add audio<input id="fileInput" type="file" accept="audio/*" multiple></label>
+    </div>
+    <div class="drop" id="dropZone">Drop audio files here, or use <b>＋ Add audio</b><br><small>MP3 · M4A · WAV · OGG · other browser-supported audio</small></div>
+
+    <div class="layout">
+      <section class="section">
+        <h2>Playlist</h2>
+        <ul class="songlist" id="songList"></ul>
+        <div class="empty" id="emptyState">Your playlist is empty.<br>Add audio files from your device to begin.</div>
+      </section>
+      <section class="section now">
+        <h2>Now playing</h2>
+        <div class="cover">♫</div>
+        <div class="tracktitle" id="trackTitle">Nothing playing</div>
+        <div class="trackhint" id="trackHint">Choose a track from your playlist</div>
+        <audio id="audio" controls preload="metadata"></audio>
+      </section>
+    </div>
+    <p class="footer">Files are played locally in this browser. They are not uploaded or saved online.</p>
+  </section>
+</div>
 <script>
-const login=document.querySelector('#login'),library=document.querySelector('#library'),form=document.querySelector('#loginForm'),err=document.querySelector('#loginError'),tracksEl=document.querySelector('#tracks'),audio=document.querySelector('#audio'),now=document.querySelector('#nowPlaying');
-async function showLibrary(){const r=await fetch('/api/tracks');if(r.status===401)return false;if(!r.ok)throw new Error('Could not load audio list');const items=await r.json();tracksEl.innerHTML='';if(!items.length){tracksEl.innerHTML='<div class="empty">No audio files have been added yet. Add MP3 files to your private R2 bucket and list them in the worker configuration.</div>'}for(const item of items){const row=document.createElement('div');row.className='track';const name=document.createElement('div');name.className='track-name';name.textContent=item.title;const b=document.createElement('button');b.textContent='Play';b.addEventListener('click',()=>{audio.src='/api/audio/'+encodeURIComponent(item.file);now.textContent='Now playing: '+item.title;audio.play().catch(()=>{});});row.append(name,b);tracksEl.append(row)}login.classList.add('hidden');library.classList.remove('hidden');return true}
-form.form.addEventListener('submit', e => {
-  e.preventDefault();
+(() => {
+  "use strict";
+  // Demo-only front-end code. A real private site needs server-side authentication.
+  const ACCESS_CODE = "VARUNSHUKLAVK1818";
+  const loginView = document.getElementById("loginView");
+  const appView = document.getElementById("appView");
+  const loginForm = document.getElementById("loginForm");
+  const passcode = document.getElementById("passcode");
+  const loginError = document.getElementById("loginError");
+  const fileInput = document.getElementById("fileInput");
+  const search = document.getElementById("search");
+  const songList = document.getElementById("songList");
+  const emptyState = document.getElementById("emptyState");
+  const countText = document.getElementById("countText");
+  const audio = document.getElementById("audio");
+  const trackTitle = document.getElementById("trackTitle");
+  const trackHint = document.getElementById("trackHint");
+  const dropZone = document.getElementById("dropZone");
+  let tracks = [];
+  let currentId = null;
+  let nextId = 1;
 
-  const entered = document.querySelector('#code').value;
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (passcode.value === ACCESS_CODE) {
+      loginError.textContent = "";
+      loginView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      passcode.value = "";
+    } else {
+      loginError.textContent = "Incorrect access code. Please try again.";
+      passcode.select();
+    }
+  });
 
-  if (entered === 'VARUNSHUKLAVK1818') {
-    login.classList.add('hidden');
-    library.classList.remove('hidden');
-    tracksEl.innerHTML =
-      '<div class="empty">No songs added yet.</div>';
-  } else {
-    err.textContent = 'Incorrect password. Try again.';
+  function formatSize(bytes) {
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
-});,async e=>{e.preventDefault();err.textContent='';const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:document.querySelector('#code').value})});if(r.ok){await showLibrary()}else{err.textContent='Incorrect code. varunnn .'}});
-document.querySelector('#logout').addEventListener('click',async()=>{await fetch('/api/logout',{method:'POST'});audio.pause();audio.removeAttribute('src');audio.load();library.classList.add('hidden');login.classList.remove('hidden');document.querySelector('#code').value=''});
-showLibrary().catch(()=>{});
-</script></body></html>
+
+  function addFiles(fileCollection) {
+    const files = Array.from(fileCollection || []).filter(file =>
+      file.type.startsWith("audio/") || /\.(mp3|m4a|aac|wav|ogg|flac|opus)$/i.test(file.name)
+    );
+    for (const file of files) {
+      tracks.push({ id: nextId++, file, url: URL.createObjectURL(file) });
+    }
+    render();
+    if (!currentId && tracks.length) playTrack(tracks[0].id, false);
+  }
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const shown = tracks.filter(track => track.file.name.toLowerCase().includes(query));
+    songList.replaceChildren();
+    emptyState.classList.toggle("hidden", shown.length > 0);
+    emptyState.textContent = tracks.length ? "No tracks match your search." : "Your playlist is empty. Add audio files from your device to begin.";
+    countText.textContent = `${tracks.length} ${tracks.length === 1 ? "track" : "tracks"} in this session`;
+
+    for (const track of shown) {
+      const li = document.createElement("li");
+      li.className = "song" + (track.id === currentId ? " active" : "");
+      const disc = document.createElement("span");
+      disc.className = "disc";
+      disc.textContent = "♫";
+      const meta = document.createElement("span");
+      meta.className = "meta";
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = track.file.name;
+      const size = document.createElement("span");
+      size.className = "size";
+      size.textContent = formatSize(track.file.size);
+      meta.append(name, size);
+      const remove = document.createElement("button");
+      remove.className = "remove";
+      remove.type = "button";
+      remove.textContent = "✕";
+      remove.setAttribute("aria-label", `Remove ${track.file.name}`);
+      remove.addEventListener("click", event => {
+        event.stopPropagation();
+        removeTrack(track.id);
+      });
+      li.append(disc, meta, remove);
+      li.addEventListener("click", () => playTrack(track.id, true));
+      songList.append(li);
+    }
+  }
+
+  function playTrack(id, autoplay) {
+    const track = tracks.find(item => item.id === id);
+    if (!track) return;
+    currentId = id;
+    audio.src = track.url;
+    trackTitle.textContent = track.file.name;
+    trackHint.textContent = `${formatSize(track.file.size)} · Local file`;
+    render();
+    if (autoplay) audio.play().catch(() => {
+      trackHint.textContent = "Press Play to start this track.";
+    });
+  }
+
+  function removeTrack(id) {
+    const index = tracks.findIndex(item => item.id === id);
+    if (index < 0) return;
+    const [removed] = tracks.splice(index, 1);
+    URL.revokeObjectURL(removed.url);
+    if (currentId === id) {
+      audio.pause();
+      audio.removeAttribute("src");
+      currentId = null;
+      trackTitle.textContent = "Nothing playing";
+      trackHint.textContent = "Choose a track from your playlist";
+      if (tracks.length) playTrack(tracks[Math.min(index, tracks.length - 1)].id, false);
+    }
+    render();
+  }
+
+  fileInput.addEventListener("change", () => {
+    addFiles(fileInput.files);
+    fileInput.value = "";
+  });
+  search.addEventListener("input", render);
+  document.getElementById("lockBtn").addEventListener("click", () => {
+    audio.pause();
+    appView.classList.add("hidden");
+    loginView.classList.remove("hidden");
+    passcode.value = "";
+    loginError.textContent = "";
+  });
+  for (const type of ["dragenter", "dragover"]) {
+    dropZone.addEventListener(type, event => {
+      event.preventDefault();
+      dropZone.classList.add("over");
+    });
+  }
+  for (const type of ["dragleave", "drop"]) {
+    dropZone.addEventListener(type, event => {
+      event.preventDefault();
+      dropZone.classList.remove("over");
+    });
+  }
+  dropZone.addEventListener("drop", event => addFiles(event.dataTransfer.files));
+  window.addEventListener("beforeunload", () => tracks.forEach(track => URL.revokeObjectURL(track.url)));
+})();
+</script>
+</body>
+</html>
