@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Audio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px;
+      display: grid; place-items: center;
+      background: #101522; color: #f3f4f6;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    .card {
+      width: min(100%, 620px); padding: 28px;
+      background: #1a2233; border: 1px solid #303b52;
+      border-radius: 18px; box-shadow: 0 18px 50px #0005;
+    }
+    h1 { margin: 0 0 8px; font-size: 27px; }
+    .muted { color: #aab4c6; margin: 0 0 22px; }
+    input, button {
+      font: inherit; border-radius: 10px; padding: 12px 14px;
+    }
+    input[type="password"] {
+      width: 100%; color: white; background: #101522;
+      border: 1px solid #45516a; margin-bottom: 12px;
+    }
+    button {
+      border: 0; cursor: pointer; background: #8b9cff;
+      color: #101522; font-weight: 700;
+    }
+    button:hover { filter: brightness(1.08); }
+    .wide { width: 100%; }
+    .error { color: #ff9b9b; min-height: 22px; margin: 10px 0 0; }
+    .hidden { display: none; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .top button { background: #303b52; color: white; }
+    .upload {
+      display: block; padding: 14px; border: 1px dashed #64748b;
+      border-radius: 12px; margin: 18px 0; color: #dbe4f3;
+    }
+    #songs { list-style: none; padding: 0; margin: 16px 0; }
+    #songs li {
+      padding: 12px; margin: 8px 0; border-radius: 10px;
+      background: #101522; cursor: pointer; overflow-wrap: anywhere;
+    }
+    #songs li:hover { background: #263149; }
+    #songs li.active { outline: 1px solid #8b9cff; }
+    audio { width: 100%; margin-top: 12px; }
+    .note { color: #aab4c6; font-size: 13px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="login">
+      <h1>Private Audio</h1>
+      <p class="muted">Enter your access code to open your audio library.</p>
+      <form id="loginForm">
+        <input id="accessCode" type="password" placeholder="Access code"
+               autocomplete="current-password" required>
+        <button class="wide" type="submit">Unlock</button>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="library" class="hidden">
+      <div class="top">
+        <div>
+          <h1>Audio Library</h1>
+          <p class="muted">Choose audio files from your device to play them here.</p>
+        </div>
+        <button id="logout" type="button">Lock</button>
+      </div>
+
+      <label class="upload">
+        Add audio files (MP3, M4A, WAV, etc.)
+        <input id="filePicker" type="file" accept="audio/*" multiple
+               style="display:block;margin-top:10px;max-width:100%;">
+      </label>
+
+      <ul id="songs"></ul>
+      <p id="empty" class="muted">No songs selected yet. Choose audio files above.</p>
+      <audio id="player" controls class="hidden"></audio>
+      <p class="note">
+        Files selected here play in this browser only. They are not uploaded or saved
+        to the website. This access-code screen is a basic front-end lock, not secure
+        password protection; the code can be found by inspecting this page's source.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // Basic demo lock only. Do not use this for confidential content.
+    const ACCESS_CODE = "VARUNSHUKLAVK1818";
+
+    const loginSection = document.getElementById("login");
+    const librarySection = document.getElementById("library");
+    const loginForm = document.getElementById("loginForm");
+    const accessCode = document.getElementById("accessCode");
+    const error = document.getElementById("error");
+    const filePicker = document.getElementById("filePicker");
+    const songs = document.getElementById("songs");
+    const empty = document.getElementById("empty");
+    const player = document.getElementById("player");
+
+    let objectUrls = [];
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (accessCode.value === ACCESS_CODE) {
+        error.textContent = "";
+        loginSection.classList.add("hidden");
+        librarySection.classList.remove("hidden");
+      } else {
+        error.textContent = "Incorrect access code. Try again.";
+        accessCode.select();
+      }
+    });
+
+    filePicker.addEventListener("change", () => {
+      objectUrls.forEach(URL.revokeObjectURL);
+      objectUrls = [];
+      songs.innerHTML = "";
+      player.pause();
+      player.removeAttribute("src");
+      player.classList.add("hidden");
+
+      const files = Array.from(filePicker.files || []);
+      empty.classList.toggle("hidden", files.length > 0);
+
+      files.forEach((file, index) => {
+        const url = URL.createObjectURL(file);
+        objectUrls.push(url);
+
+        const item = document.createElement("li");
+        item.textContent = file.name;
+        item.addEventListener("click", () => {
+          player.src = url;
+          player.classList.remove("hidden");
+          player.play().catch(() => {});
+          document.querySelectorAll("#songs li").forEach(li => li.classList.remove("active"));
+          item.classList.add("active");
+        });
+        songs.appendChild(item);
+
+        if (index === 0) {
+          player.src = url;
+          player.classList.remove("hidden");
+        }
+      });
+    });
+
+    document.getElementById("logout").addEventListener("click", () => {
+      player.pause();
+      loginSection.classList.remove("hidden");
+      librarySection.classList.add("hidden");
+      accessCode.value = "";
+      error.textContent = "";
+    });
+  </script>
+</body>
+</html>
