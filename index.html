@@ -78,3 +78,185 @@ $("volume").oninput=e=>audio.volume=Number(e.target.value);$("seek").oninput=e=>
 audio.onplay=()=>$("playBtn").textContent="Ⅱ";audio.onpause=()=>$("playBtn").textContent="▶";audio.onended=()=>{if(repeat){audio.currentTime=0;audio.play()}else next()};
 audio.ontimeupdate=()=>{const p=audio.duration?audio.currentTime/audio.duration*100:0;$("seek").value=p*10;$("seek").style.setProperty("--fill",p+"%");$("elapsed").textContent=fmt(audio.currentTime);$("duration").textContent=fmt(audio.duration)};audio.volume=.8;
 </script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VARUN'S MUSIC LOUNGE</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #090014, #21103d, #090014);
+}
+
+#lockScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    padding: 40px 25px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 22px;
+    box-shadow: 0 15px 50px #0008;
+}
+
+h1 {
+    letter-spacing: 3px;
+    font-size: 27px;
+}
+
+p { color: #c9b9df; }
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid #7454a0;
+    border-radius: 10px;
+    background: #160d26;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #9b59ff, #d16bff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#errorMessage {
+    color: #ff8caa;
+    margin-top: 12px;
+}
+
+#mainSite {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    text-align: center;
+}
+
+.header {
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.header h1 {
+    font-size: clamp(27px, 6vw, 48px);
+    background: linear-gradient(90deg, #d9a6ff, #fff, #bd83ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.musicBox {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 18px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid #694b8d;
+    border-radius: 18px;
+}
+
+iframe {
+    width: 100%;
+    height: 550px;
+    border: 0;
+    border-radius: 12px;
+    background: white;
+}
+
+.footer {
+    color: #a99ab9;
+    font-size: 12px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+    <div class="login">
+        <h1>VARUN'S MUSIC LOUNGE</h1>
+        <p>Your personal music space 🎧</p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            placeholder="Enter your password"
+        >
+
+        <button onclick="unlockSite()">ENTER LOUNGE</button>
+
+        <div id="errorMessage"></div>
+    </div>
+</div>
+
+<div id="mainSite">
+
+    <div class="header">
+        <h1>VARUN'S MUSIC LOUNGE</h1>
+        <p>Lost in music. Found in memories.</p>
+    </div>
+
+    <div class="musicBox">
+        <h2>YOUR MUSIC COLLECTION 🎵</h2>
+        <p>Select a song below to listen.</p>
+
+        <iframe
+            src="https://drive.google.com/embeddedfolderview?id=1Z1P5qcFIMFssvpetfWyovfwnjN0SNOc8#list"
+            allow="autoplay">
+        </iframe>
+    </div>
+
+    <div class="footer">
+        MADE WITH MUSIC ♥
+    </div>
+
+</div>
+
+<script>
+function unlockSite() {
+    const password =
+        document.getElementById("passwordInput").value;
+
+    if (password === "VARUNSHUKLAISLEGEND18") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainSite").style.display = "block";
+    } else {
+        document.getElementById("errorMessage").textContent =
+            "Incorrect password. Try again.";
+    }
+}
+
+document.getElementById("passwordInput")
+    .addEventListener("keydown", function(event) {
+        if (event.key === "Enter") unlockSite();
+    });
+</script>
+
+</body>
+</html>
+
